@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tech Recruiter's Arsenal | 50 Boolean Search Strings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef3 0%, #dbe2ea 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* header section */
+        .hero {
+            background: #0f2b3d;
+            padding: 1.8rem 2rem;
+            border-bottom: 4px solid #f5b042;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #f5b042;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #0f2b3d;
+        }
+
+        .sub {
+            color: #cbdbe6;
+            margin-top: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* stats & filter bar */
+        .toolbar {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats {
+            background: #f0f4f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e4a6b;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 4px 12px;
+            border-radius: 48px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .search-box i {
+            font-weight: 400;
+            color: #5b6e8c;
+        }
+
+        #searchInput {
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            width: 220px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .tech-badge {
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 32px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        /* table wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 0 1rem 0;
+            background: white;
+        }
+
+        .boolean-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 680px;
+        }
+
+        .boolean-table th {
+            background: #f1f5f9;
+            color: #0c4a6e;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .boolean-table th:hover {
+            background: #e6edf4;
+        }
+
+        .boolean-table td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.82rem;
+            word-break: break-word;
+        }
+
+        .boolean-table tr:hover td {
+            background-color: #fefce8;
+        }
+
+        .search-term-highlight {
+            background-color: #fde047;
+            font-weight: 500;
+            border-radius: 12px;
+            padding: 0 2px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 28px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+            color: #2c5f8a;
+        }
+
+        .copy-btn:hover {
+            background: #0f2b3d;
+            border-color: #0f2b3d;
+            color: white;
+        }
+
+        .category-tag {
+            background: #e2e3e8;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            font-family: system-ui;
+            display: inline-block;
+            color: #1f2b3a;
+        }
+
+        .footer-note {
+            background: #f8fafc;
+            padding: 1rem 2rem;
+            font-size: 0.75rem;
+            color: #4b5563;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                width: 100%;
+            }
+            #searchInput {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>
+            🔍 Boolean Search Vault
+            <span>USA Technical Recruiter</span>
+        </h1>
+        <div class="sub">⚡ 50 high-intent strings for sourcing engineers, architects, and IT specialists — LinkedIn, Indeed, Google X-Ray ready</div>
+    </div>
+    <div class="toolbar">
+        <div class="stats" id="statsDisplay">📋 Showing 50 / 50 strings</div>
+        <div class="search-box">
+            <span>🔎</span>
+            <input type="text" id="searchInput" placeholder="Filter by keyword, tech, role... (e.g., Python, AWS, React)">
+        </div>
+        <div class="tech-badge">✨ Click column headers to sort</div>
+    </div>
+    <div class="table-wrapper">
+        <table class="boolean-table" id="booleanTable">
+            <thead>
+                <tr>
+                    <th data-sort="id"># ⚙️</th>
+                    <th data-sort="title">🎯 Target Role / Focus</th>
+                    <th data-sort="string">🔗 Boolean Search String</th>
+                    <th data-sort="category">📂 Category</th>
+                    <th data-sort="action">📋 Copy</th>
+                </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- JS injects 50 rows -->
+                </tbody>
+        </table>
+    </div>
+    <div class="footer-note">
+        💡 Pro tip: Combine with site:linkedin.com/in/ OR site:github.com · Use parentheses & quotes for exact matching. Strings optimized for US tech talent.
+    </div>
+</div>
+
+<script>
+    // ---------- 50 meticulously crafted boolean strings for technical recruiting ----------
+    const booleanData = [
+        { id: 1, title: "Full Stack Engineer (React/Node)", string: "(\"full stack developer\" OR \"full stack engineer\") AND (React OR \"React.js\" OR Next.js) AND (Node.js OR Express) AND (JavaScript OR TypeScript) AND (AWS OR Azure) -senior -director", category: "Full Stack" },
+        { id: 2, title: "Backend Engineer - Python/Django", string: "(\"backend engineer\" OR \"back end developer\") AND (Python OR Django OR Flask) AND (PostgreSQL OR MySQL) AND (REST API OR GraphQL) AND (Docker OR Kubernetes)", category: "Backend" },
+        { id: 3, title: "Frontend Expert (Angular/TS)", string: "(\"frontend developer\" OR \"UI engineer\") AND (Angular 2+ OR \"Angular 13\" OR TypeScript) AND (RxJS OR NgRx) AND (HTML5 OR CSS3) AND (responsive design) -intern", category: "Frontend" },
+        { id: 4, title: "DevOps / SRE Engineer", string: "(DevOps OR \"Site Reliability Engineer\" OR SRE) AND (Kubernetes OR K8s OR Terraform) AND (CI/CD OR Jenkins OR GitHub Actions) AND (AWS OR \"Google Cloud\" OR Azure) AND (Prometheus OR Grafana)", category: "DevOps" },
+        { id: 5, title: "Data Engineer (Big Data)", string: "(\"data engineer\") AND (Spark OR PySpark OR Scala) AND (Kafka OR Airflow) AND (Snowflake OR Redshift OR BigQuery) AND (Python OR Java) AND (ETL pipelines)", category: "Data" },
+        { id: 6, title: "Cloud Architect - AWS", string: "(\"cloud architect\" OR \"cloud solutions architect\") AND (AWS OR \"Amazon Web Services\") AND (EC2 OR Lambda OR ECS OR EKS) AND (Terraform OR CloudFormation) AND (microservices)", category: "Cloud" },
+        { id: 7, title: "Java Microservices Dev", string: "(\"Java developer\" OR \"Java engineer\") AND (Spring Boot OR Spring Cloud) AND (microservices OR \"REST APIs\") AND (Kafka OR RabbitMQ) AND (Docker OR Kubernetes)", category: "Backend" },
+        { id: 8, title: "Mobile Engineer - iOS Swift", string: "(\"iOS developer\" OR \"Swift engineer\") AND (Swift OR SwiftUI) AND (UIKit OR CoreData) AND (Combine OR MVVM) AND (App Store deployment) -web", category: "Mobile" },
+        { id: 9, title: "Android Developer (Kotlin)", string: "(\"Android developer\" OR \"Android engineer\") AND (Kotlin OR Jetpack Compose) AND (MVVM OR Coroutines) AND (Retrofit OR Room DB) AND (Firebase OR Gradle)", category: "Mobile" },
+        { id: 10, title: "Machine Learning Engineer", string: "(\"Machine Learning Engineer\" OR MLE) AND (Python OR TensorFlow OR PyTorch) AND (scikit-learn OR pandas) AND (MLOps OR Kubeflow) AND (NLP OR computer vision) -data analyst", category: "AI/ML" },
+        { id: 11, title: "Data Scientist (Python/SQL)", string: "(\"Data Scientist\") AND (Python OR R) AND (SQL OR BigQuery) AND (machine learning OR A/B testing) AND (Tableau OR PowerBI) AND (statistics)", category: "Data" },
+        { id: 12, title: "Security Engineer (AppSec)", string: "(\"Security engineer\" OR \"Application Security\") AND (penetration testing OR SAST OR DAST) AND (OWASP OR \"secure coding\") AND (AWS Security OR Azure Security) AND (Python OR Go)", category: "Security" },
+        { id: 13, title: "Network Engineer (Cisco)", string: "(\"Network Engineer\") AND (CCNP OR CCIE) AND (Cisco OR Juniper) AND (BGP OR OSPF) AND (firewalls OR Palo Alto) AND (LAN/WAN)", category: "Infrastructure" },
+        { id: 14, title: "Database Administrator (DBA)", string: "(\"Database Administrator\" OR DBA) AND (SQL Server OR Oracle OR PostgreSQL) AND (performance tuning OR backup recovery) AND (Azure SQL OR RDS) AND (SSIS OR PL/SQL)", category: "Data" },
+        { id: 15, title: "Product Manager (Technical)", string: "(\"Product Manager\" OR \"Technical Product Manager\") AND (Agile OR Scrum) AND (SaaS OR B2B) AND (JIRA OR Confluence) AND (roadmap OR user stories) -marketing", category: "Product" },
+        { id: 16, title: "Scrum Master / Agile Coach", string: "(\"Scrum Master\" OR \"Agile Coach\") AND (CSM OR PSM OR SAFe) AND (JIRA OR Azure DevOps) AND (facilitation OR \"retrospectives\") AND (scaled agile) -developer", category: "Agile" },
+        { id: 17, title: "C++ Systems Engineer", string: "(\"C++ developer\" OR \"systems programmer\") AND (C++17 OR C++20) AND (multithreading OR STL) AND (Linux OR embedded) AND (RTOS OR firmware)", category: "Systems" },
+        { id: 18, title: "Go/Golang Backend", string: "(\"Golang engineer\" OR \"Go developer\") AND (microservices OR gRPC) AND (Docker OR Kubernetes) AND (PostgreSQL OR MongoDB) AND (REST API)", category: "Backend" },
+        { id: 19, title: "Ruby on Rails Developer", string: "(\"Ruby on Rails\" OR RoR) AND (Ruby) AND (RSpec OR MiniTest) AND (PostgreSQL OR MySQL) AND (Heroku OR AWS) AND (RESTful)", category: "Backend" },
+        { id: 20, title: "Salesforce Developer/Architect", string: "(\"Salesforce Developer\" OR \"Salesforce Architect\") AND (Apex OR Visualforce) AND (Lightning OR LWC) AND (Sales Cloud OR Service Cloud) AND (SOQL OR REST API)", category: "CRM" },
+        { id: 21, title: "Power Platform / Dynamics 365", string: "(\"Power Platform developer\" OR \"Dynamics 365\") AND (PowerApps OR Power Automate) AND (Dataverse OR Model-driven) AND (C# OR JavaScript) AND (Azure)", category: "MS Ecosystem" },
+        { id: 22, title: "QA Automation Engineer", string: "(\"QA Automation\" OR \"SDET\") AND (Selenium OR Cypress OR Playwright) AND (Java OR Python OR JavaScript) AND (CI/CD OR Jenkins) AND (TestNG OR JUnit)", category: "QA" },
+        { id: 23, title: "Technical Support Engineer", string: "(\"Technical Support Engineer\" OR \"Support Engineer\") AND (Linux OR Windows Server) AND (SQL OR troubleshooting) AND (Zendesk OR Jira) AND (networking fundamentals)", category: "Support" },
+        { id: 24, title: "React Native Developer", string: "(\"React Native\" OR \"mobile developer\") AND (React Native OR Expo) AND (Redux OR Zustand) AND (iOS AND Android) AND (TypeScript)", category: "Mobile" },
+        { id: 25, title: "Blockchain / Web3 Engineer", string: "(\"Blockchain developer\" OR \"Solidity engineer\") AND (Ethereum OR Solana) AND (smart contracts OR Web3.js) AND (Rust OR Golang) AND (DeFi OR NFT)", category: "Emerging" },
+        { id: 26, title: "UI/UX Designer (Product)", string: "(\"UI/UX designer\" OR \"Product Designer\") AND (Figma OR Sketch OR Adobe XD) AND (user research OR wireframing) AND (prototyping OR usability) AND (design systems)", category: "Design" },
+        { id: 27, title: "IT Project Manager (PMP)", string: "(\"IT Project Manager\" OR \"Technical Project Manager\") AND (PMP OR Agile) AND (JIRA OR MS Project) AND (budgeting OR stakeholder) AND (SDLC)", category: "Project Mgmt" },
+        { id: 28, title: "Elixir / Phoenix Developer", string: "(\"Elixir developer\" OR \"Phoenix framework\") AND (functional programming) AND (Erlang BEAM) AND (PostgreSQL) AND (scalable systems)", category: "Backend" },
+        { id: 29, title: "Rust Systems Engineer", string: "(\"Rust engineer\") AND (systems programming) AND (WebAssembly OR embedded) AND (cargo OR tokio) AND (performance critical)", category: "Systems" },
+        { id: 30, title: "WordPress/PHP Architect", string: "(\"WordPress developer\" OR \"PHP architect\") AND (PHP 8+ OR Laravel) AND (MySQL) AND (headless CMS OR REST API) AND (WooCommerce OR plugins)", category: "CMS" },
+        { id: 31, title: "SAP Consultant (FICO/MM)", string: "(\"SAP Consultant\" OR \"SAP FICO\") AND (S4/HANA OR ECC) AND (ABAP OR FI/CO) AND (implementation OR support) AND (SD OR MM)", category: "ERP" },
+        { id: 32, title: "Site Reliability Eng (SRE)", string: "(\"Site Reliability\" OR SRE) AND (Linux OR Unix) AND (Python OR Go) AND (Prometheus OR Datadog) AND (incident response OR SLI/SLO)", category: "DevOps" },
+        { id: 33, title: "Kotlin Multiplatform", string: "(\"Kotlin Multiplatform\" OR KMM) AND (Android OR iOS) AND (Compose Multiplatform) AND (coroutines) AND (shared codebase)", category: "Mobile" },
+        { id: 34, title: "Hardware Engineer (FPGA)", string: "(\"Hardware Engineer\" OR \"FPGA engineer\") AND (Verilog OR VHDL) AND (Xilinx OR Intel) AND (embedded systems) AND (PCB design)", category: "Hardware" },
+        { id: 35, title: "Technical Writer (API Docs)", string: "(\"Technical Writer\") AND (API documentation OR developer docs) AND (Markdown OR Swagger) AND (software development lifecycle) AND (GitHub)", category: "Documentation" },
+        { id: 36, title: "AR/VR Engineer (Unity)", string: "(\"AR/VR developer\" OR \"Unity engineer\") AND (Unity3D OR Unreal Engine) AND (C# OR C++) AND (Hololens OR Oculus) AND (3D graphics)", category: "Game/XR" },
+        { id: 37, title: "Sales Engineer (Pre-sales)", string: "(\"Sales Engineer\" OR \"Solutions Engineer\") AND (SaaS OR cloud) AND (technical presentations) AND (POCs) AND (customer facing) AND (AWS or Azure)", category: "Sales Eng" },
+        { id: 38, title: "Mainframe Developer (COBOL)", string: "(\"Mainframe developer\" OR COBOL) AND (JCL OR CICS) AND (DB2 OR IMS) AND (z/OS) AND (modernization)", category: "Legacy" },
+        { id: 39, title: "ETL Developer (Informatica)", string: "(\"ETL Developer\") AND (Informatica OR Talend) AND (Data Warehouse) AND (SQL OR PL/SQL) AND (Oracle or Snowflake)", category: "Data" },
+        { id: 40, title: "Workday Integration Specialist", string: "(\"Workday Integration\" OR \"Workday HCM\") AND (Studio OR EIB) AND (XSLT OR SOAP/REST) AND (PICOF OR PECI)", category: "HR Tech" },
+        { id: 41, title: "ServiceNow Developer", string: "(\"ServiceNow Developer\" OR \"ServiceNow Admin\") AND (ITSM OR ITOM) AND (JavaScript OR Glide) AND (Flow Designer OR IntegrationHub)", category: "ITSM" },
+        { id: 42, title: "Cybersecurity Analyst (SOC)", string: "(\"Cybersecurity Analyst\" OR \"SOC Analyst\") AND (SIEM OR Splunk) AND (incident response) AND (CISSP OR Security+) AND (threat hunting)", category: "Security" },
+        { id: 43, title: "Tableau / BI Developer", string: "(\"BI Developer\" OR \"Tableau Developer\") AND (Tableau OR PowerBI) AND (SQL OR data modeling) AND (dashboards) AND (DAX)", category: "BI" },
+        { id: 44, title: "AIOps / Observability Eng", string: "(\"Observability engineer\") AND (OpenTelemetry OR Datadog) AND (Kubernetes monitoring) AND (APM) AND (SRE practices)", category: "DevOps" },
+        { id: 45, title: "Edge / IoT Engineer", string: "(\"IoT engineer\" OR \"Edge computing\") AND (MQTT OR AWS IoT) AND (C++ OR Python) AND (sensors OR embedded Linux)", category: "IoT" },
+        { id: 46, title: "Drupal Architect", string: "(\"Drupal developer\" OR \"Drupal architect\") AND (PHP OR Twig) AND (headless Drupal) AND (Acquia OR Composer)", category: "CMS" },
+        { id: 47, title: "SharePoint / Power Platform", string: "(\"SharePoint developer\") AND (Power Automate OR Power Apps) AND (SPFx OR C#) AND (Microsoft 365)", category: "MS Ecosystem" },
+        { id: 48, title: "NOC Engineer (Network Ops)", string: "(\"NOC Engineer\" OR \"Network Operations\") AND (Cisco or Juniper) AND (SolarWinds) AND (troubleshooting) AND (ITIL)", category: "Infrastructure" },
+        { id: 49, title: "Lead Software Engineer (Java/AWS)", string: "(\"Lead Software Engineer\" OR \"Tech Lead\") AND (Java OR Spring) AND (AWS or cloud) AND (microservices architecture) AND (mentoring)", category: "Leadership" },
+        { id: 50, title: "Remote Senior Full Stack", string: "(\"Senior Full Stack\" OR \"Lead Full Stack\") AND (React OR Angular) AND (Node OR Python) AND (MongoDB OR PostgreSQL) AND (remote OR \"US remote\")", category: "Full Stack" }
+    ];
+
+    let currentData = [...booleanData];
+    let currentSort = { column: 'id', direction: 'asc' };
+    let searchTerm = '';
+
+    // Helper: highlight matches in string
+    function highlightText(text, search) {
+        if (!search.trim()) return text;
+        const regex = new RegExp(`(${escapeRegex(search)})`, 'gi');
+        return text.replace(regex, `<span class="search-term-highlight">$1</span>`);
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // render table with current data + search filtering
+    function renderTable() {
+        let filtered = [...currentData];
+        if (searchTerm.trim() !== '') {
+            const lowerSearch = searchTerm.toLowerCase();
+            filtered = filtered.filter(item => 
+                item.title.toLowerCase().includes(lowerSearch) ||
+                item.string.toLowerCase().includes(lowerSearch) ||
+                item.category.toLowerCase().includes(lowerSearch)
+            );
+        }
+
+        // apply sorting
+        filtered.sort((a, b) => {
+            let valA, valB;
+            if (currentSort.column === 'id') {
+                valA = a.id;
+                valB = b.id;
+            } else if (currentSort.column === 'title') {
+                valA = a.title.toLowerCase();
+                valB = b.title.toLowerCase();
+            } else if (currentSort.column === 'string') {
+                valA = a.string.toLowerCase();
+                valB = b.string.toLowerCase();
+            } else if (currentSort.column === 'category') {
+                valA = a.category.toLowerCase();
+                valB = b.category.toLowerCase();
+            } else {
+                valA = a.id;
+                valB = b.id;
+            }
+            if (valA < valB) return currentSort.direction === 'asc' ? -1 : 1;
+            if (valA > valB) return currentSort.direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        filtered.forEach(item => {
+            const row = tbody.insertRow();
+            // id cell
+            const cellId = row.insertCell(0);
+            cellId.textContent = item.id;
+            // title cell
+            const titleCell = row.insertCell(1);
+            titleCell.innerHTML = highlightText(item.title, searchTerm);
+            // boolean string cell (monospace)
+            const stringCell = row.insertCell(2);
+            stringCell.innerHTML = highlightText(item.string, searchTerm);
+            // category cell
+            const catCell = row.insertCell(3);
+            catCell.innerHTML = `<span class="category-tag">${highlightText(item.category, searchTerm)}</span>`;
+            // copy button cell
+            const copyCell = row.insertCell(4);
+            const copyBtn = document.createElement('button');
+            copyBtn.textContent = '📋 Copy';
+            copyBtn.className = 'copy-btn';
+            copyBtn.setAttribute('data-string', item.string);
+            copyBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyToClipboard(item.string);
+            });
+            copyCell.appendChild(copyBtn);
+        });
+
+        const statsSpan = document.getElementById('statsDisplay');
+        statsSpan.innerHTML = `📋 Showing ${filtered.length} / ${currentData.length} strings`;
+        if (searchTerm) statsSpan.innerHTML += ` · 🔍 filtered by "${escapeHtml(searchTerm)}"`;
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast(`✔ Copied: ${text.substring(0, 60)}${text.length > 60 ? '…' : ''}`);
+        }).catch(() => {
+            alert("Manual copy: " + text);
+        });
+    }
+
+    function showToast(msg) {
+        let toast = document.getElementById('dynamicToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'dynamicToast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#0f2b3d';
+            toast.style.color = 'white';
+            toast.style.padding = '10px 20px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontSize = '0.8rem';
+            toast.style.fontWeight = '500';
+            toast.style.zIndex = '999';
+            toast.style.boxShadow = '0 8px 20px rgba(0,0,0,0.2)';
+            toast.style.fontFamily = 'system-ui';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => {
+                if(toast.parentNode) toast.remove();
+            }, 800);
+        }, 1800);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // sort handler
+    function setupSorting() {
+        const thElements = document.querySelectorAll('#booleanTable th');
+        thElements.forEach(th => {
+            th.addEventListener('click', () => {
+                const sortKey = th.getAttribute('data-sort');
+                if (!sortKey) return;
+                if (currentSort.column === sortKey) {
+                    currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                } else {
+                    currentSort.column = sortKey;
+                    currentSort.direction = 'asc';
+                }
+                renderTable();
+                // optional: add visual indicator
+                updateSortIcons(thElements, sortKey);
+            });
+        });
+    }
+
+    function updateSortIcons(thElements, activeKey) {
+        thElements.forEach(th => {
+            const key = th.getAttribute('data-sort');
+            if (key === activeKey) {
+                th.style.textDecoration = 'underline';
+                th.style.textUnderlineOffset = '6px';
+            } else {
+                th.style.textDecoration = 'none';
+            }
+        });
+    }
+
+    // search listener
+    function initSearch() {
+        const input = document.getElementById('searchInput');
+        input.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderTable();
+        });
+    }
+
+    // initial load
+    function init() {
+        renderTable();
+        setupSorting();
+        initSearch();
+    }
+
+    init();
+</script>
+</body>
+</html>
